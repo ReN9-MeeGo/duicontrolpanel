@@ -354,7 +354,7 @@ for v in starts:
     na = (enda(va, sz) - va) // 4
     i, j = (va - A.ta) // 4, (v - B.ta) // 4
     covered.append((va, va + 4 * na))
-    if na > n and all(TA[i + k] in (('w', 0), ('w', 0xe1a00000)) for k in range(n, na)):
+    if na > n and all(TA[i + k] in (('w', 0), ('w', 0xe1a00000), ('w', 0xe320f000)) for k in range(n, na)):
         na = n
     if na != n:
         res[v] = 'size %d, ours %d' % (4 * na, 4 * n)
@@ -472,6 +472,13 @@ if SHOW:
                     if not same(i + k, j + k, va, v, 4 * n_, n):
                         print('   %5x  %-70s | %s' % (4 * k, show(TA[i + k], A), show(TB[j + k], B)))
                 continue
+            # addresses differ everywhere: compare what is pointed to
+            def plain(x):
+                x = re.sub(r"^\('lit', \d+, (.*)$", r'=\1', x)
+                x = re.sub(r"^\('gotpc'.*", '=GOT', x)
+                x = re.sub(r"'data', \d+", "'data'", x)
+                return re.sub(r'^(b\w+) [0-9a-f]+ (.*)', r'\1 \2', x)
+            sa, sb = [plain(x) for x in sa], [plain(x) for x in sb]
             for op, a1, a2, b1, b2 in difflib.SequenceMatcher(None, sa, sb, False).get_opcodes():
                 if op == 'equal':
                     for k in range(a1, a2):

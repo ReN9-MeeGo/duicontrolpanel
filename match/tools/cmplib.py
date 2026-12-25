@@ -42,10 +42,11 @@ for lib in no:
     if p is None:
         print('lib not found', lib); continue
     prov |= set(n for _, n in syms(p, True))
-und = syms(ours, False) - {'__gmon_start__', '_Jv_RegisterClasses', '_ITM_registerTMCloneTable',
-                            '_ITM_deregisterTMCloneTable'}
+RT = {'__gmon_start__', '_Jv_RegisterClasses', '_ITM_registerTMCloneTable',
+      '_ITM_deregisterTMCloneTable'}
+und = syms(ours, False) - RT
 unres = sorted(u for u in und if u not in prov)
 print('undefined: ours %d, unresolved by orig NEEDED (%d):' % (len(und), len(unres)))
 [print('  ?', x) for x in dem(unres)]
-uo = syms(orig, False)
+uo = syms(orig, False) - RT
 print('undefined in ours only: %d, in orig only: %d' % (len(und - uo), len(uo - und)))
