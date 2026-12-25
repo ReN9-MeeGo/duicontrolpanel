@@ -32,3 +32,7 @@ Differences that stay:
 
 `tools/relcmp.py` compares every code word, the target of every call and literal, and the data
 sections. Nothing here was run on a device.
+
+Needed next to this repo, all settable on the make command line: the Madde SDK (`MADDE`), the
+extracted PR1.3 packages (`PKGS`), the libraries to link with (`LIBDIRS`) and the headers of
+libmeegotouch 0.25.10-1 (`MTHDRS`, made by `match/meegotouch-headers.sh` in meegotouchhome-pr13).
