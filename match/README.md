@@ -28,6 +28,8 @@ Differences that stay:
 
 - The sysroot path of the Qt headers in the assert strings has another length, so `.rodata` is
   8 to 32 bytes longer.
+- moc's strings are in another order, because Nokia's moc was built by another compiler.
+  `tools/mocdata.py` compares the decoded tables: they are equal.
 - The C start-up code comes from another build of the toolchain (28 bytes in `.text`).
 
 `tools/relcmp.py` compares every code word, the target of every call and literal, and the data
