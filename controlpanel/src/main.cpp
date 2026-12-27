@@ -40,9 +40,17 @@
 #include <MLocale>
 #include "syslog.h"
 
+// Qt keeps a reference to argc, so it has to outlive these functions.
+#ifdef NON_MATCHING
+typedef int &ArgCount;
+#else
+typedef int ArgCount;
+#endif
+// connect() stores line numbers in the binary; keep those of the original.
+#line 43
 static const QString appIdentifier = "duicontrolpanel";
 
-static inline MApplication* createApplication (int argc, char** argv,
+static inline MApplication* createApplication (ArgCount argc, char** argv,
                                                MApplicationService* service)
 {
 #ifndef DISABLE_LAUNCHER
@@ -53,7 +61,7 @@ static inline MApplication* createApplication (int argc, char** argv,
 }
 
 int
-startMainApplication (int argc, char* argv[])
+startMainApplication (ArgCount argc, char* argv[])
 {
     DCP_DEBUG ("");
     DcpDebug::start("start_app");
@@ -85,7 +93,7 @@ startMainApplication (int argc, char* argv[])
 }
 
 int
-startAppletLoader (int argc, char* argv[])
+startAppletLoader (ArgCount argc, char* argv[])
 {
     DCP_DEBUG ("");
     openlog ("dcp-appletloader", LOG_PID, LOG_USER);
